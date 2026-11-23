@@ -322,6 +322,68 @@ section{ padding: 72px 0; }
 }
 .back-link:hover{ background: rgba(167,194,76,0.16); text-decoration: none; }
 
+/* --- 別ランキングへのリンクボックス --------------------------------------- */
+.sub-ranking{ padding: 64px 0; }
+.sub-ranking-box{
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: var(--paper);
+  border: 1px solid rgba(87,116,46,0.25);
+  border-radius: 14px;
+  padding: 26px 30px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.sub-ranking-box::before{
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--green-main), var(--green-deep));
+}
+.sub-ranking-box:hover{
+  transform: translateY(-3px);
+  border-color: rgba(87,116,46,0.5);
+  box-shadow: 0 12px 26px var(--shadow);
+  text-decoration: none;
+}
+.sub-ranking-icon{
+  width: 56px; height: 56px;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.7rem;
+  background: rgba(167,194,76,0.2);
+  border: 1px solid rgba(87,116,46,0.25);
+  border-radius: 12px;
+}
+.sub-ranking-text{ flex: 1; min-width: 0; }
+.sub-ranking-label{
+  display: block;
+  font-family: var(--font-hand);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--green-deep);
+  margin-bottom: 2px;
+}
+.sub-ranking-title{
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.sub-ranking-desc{ display: block; font-size: 0.85rem; color: var(--ink-soft); line-height: 1.7; }
+.sub-ranking-arrow{
+  font-size: 1.6rem;
+  color: rgba(87,116,46,0.4);
+  flex-shrink: 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.sub-ranking-box:hover .sub-ranking-arrow{ color: var(--green-deep); transform: translateX(4px); }
+
 /* --- フッター -------------------------------------------------------------- */
 .site-footer{ background: var(--ink); color: #DCE3CE; padding: 56px 0 30px; }
 .site-footer .wrap{ display: flex; flex-direction: column; gap: 24px; }
@@ -353,6 +415,8 @@ section{ padding: 72px 0; }
   section{ padding: 52px 0; }
   .page-hero{ padding: 76px 20px 48px; }
   .top-card{ flex-direction: column; gap: 10px; }
+  .sub-ranking-box{ padding: 22px 20px; gap: 16px; }
+  .sub-ranking-icon{ width: 46px; height: 46px; font-size: 1.4rem; }
 }
 </style>
 </head>
@@ -408,7 +472,7 @@ section{ padding: 72px 0; }
           <div class="rank-badge badge-1">1</div>
           <div class="top-card-body">
             <span class="genre-tag">ジャンルタグ</span>
-            <div class="top-card-title">十角館の殺人</div>
+            <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
             <div class="top-card-text">ここに感想を書きます。読み終えた直後の気持ちをそのまま残しておくのがおすすめです。</div>
           </div>
         </div>
@@ -417,7 +481,7 @@ section{ padding: 72px 0; }
           <div class="rank-badge badge-2">2</div>
           <div class="top-card-body">
             <span class="genre-tag">ジャンルタグ</span>
-            <div class="top-card-title">新世界より</div>
+            <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
             <div class="top-card-text">短くても長くてもOK。好きなポイントを一言でまとめるのも良さそうです。</div>
           </div>
         </div>
@@ -426,7 +490,7 @@ section{ padding: 72px 0; }
           <div class="rank-badge badge-3">3</div>
           <div class="top-card-body">
             <span class="genre-tag">ジャンルタグ</span>
-            <div class="top-card-title">本日は、お日柄もよく</div>
+            <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
             <div class="top-card-text">感想が思いつかないときは空欄のままでも表示できます。</div>
           </div>
         </div>
@@ -435,7 +499,7 @@ section{ padding: 72px 0; }
           <div class="rank-badge badge-rest">4</div>
           <div class="top-card-body">
             <span class="genre-tag">ジャンルタグ</span>
-            <div class="top-card-title">木暮荘物語</div>
+            <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
             <div class="top-card-text"></div>
           </div>
         </div>
@@ -444,7 +508,7 @@ section{ padding: 72px 0; }
           <div class="rank-badge badge-rest">5</div>
           <div class="top-card-body">
             <span class="genre-tag">ジャンルタグ</span>
-            <div class="top-card-title">夜のピクニック</div>
+            <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
             <div class="top-card-text"></div>
           </div>
         </div>
@@ -465,111 +529,54 @@ section{ padding: 72px 0; }
       <div class="review-list">
 
         <div class="review-item">
-          <div class="review-item-title">風のマジム <span class="genre-tag">ジャンルタグ</span></div>
+          <div class="review-item-title">（サンプル）作品タイトル <span class="genre-tag">ジャンルタグ</span></div>
+          <div class="review-item-text">短い感想メモをここに入れます。</div>
+        </div>
+
+        <div class="review-item">
+          <div class="review-item-title">（サンプル）作品タイトル <span class="genre-tag">ジャンルタグ</span></div>
           <div class="review-item-text"></div>
         </div>
 
         <div class="review-item">
-          <div class="review-item-title">奇跡の人 <span class="genre-tag">ジャンルタグ</span></div>
-          <div class="review-item-text"></div>
-        </div>
-
-        <div class="review-item">
-          <div class="review-item-title">生きるぼくら <span class="genre-tag">ジャンルタグ</span></div>
-          <div class="review-item-text"></div>
-        </div>
-
-        <div class="review-item">
-          <div class="review-item-title">神去なあなあ日常 <span class="genre-tag">ジャンルタグ</span></div>
-          <div class="review-item-text"></div>
-        </div>
-
-        <div class="review-item">
-          <div class="review-item-title">ぼくらの七日間戦争 <span class="genre-tag">ジャンルタグ</span></div>
-          <div class="review-item-text"></div>
-        </div>
-
-         <div class="review-item">
-          <div class="review-item-title">キネマの神様 <span class="genre-tag">ジャンルタグ</span></div>
-          <div class="review-item-text"></div>
-        </div>
-
-         <div class="review-item">
-          <div class="review-item-title">カフーを待ちわびて <span class="genre-tag">ジャンルタグ</span></div>
-          <div class="review-item-text"></div>
-        </div>
-
-        <div class="review-item">
-          <div class="review-item-title">舟を編む <span class="genre-tag">ジャンルタグ</span></div>
-          <div class="review-item-text"></div>
-        </div>
-
-        <div class="review-item">
-          <div class="review-item-title">たゆたえども沈まず <span class="genre-tag">ジャンルタグ</span></div>
-          <div class="review-item-text"></div>
-        </div>
-
-        <div class="review-item">
-          <div class="review-item-title">色彩を持たない多崎つくると、彼の巡礼の年 <span class="genre-tag">ジャンルタグ</span></div>
-          <div class="review-item-text"></div>
-        </div>
-
-        <div class="review-item">
-          <div class="review-item-title">総理の夫 <span class="genre-tag">ジャンルタグ</span></div>
-          <div class="review-item-text"></div>
-        </div>
-
-        <div class="review-item">
-          <div class="review-item-title">蜂蜜と遠雷 <span class="genre-tag">ジャンルタグ</span></div>
-          <div class="review-item-text"></div>
-        </div>
-
-        <div class="review-item">
-          <div class="review-item-title">ハケンアニメ <span class="genre-tag">ジャンルタグ</span></div>
-          <div class="review-item-text">アニメが好きだと裏側のことを知れて面白いと思う。それにこの小説のきもはアニメ業界で働いている女性たちが主人公だということ。
-          女性が主人公らしい柔らかな雰囲気に、アニメ業界のシビアな一面も見れて面白い作品。</div>
-        </div>
-
-        <div class="review-item">
-          <div class="review-item-title">ロマンシェ <span class="genre-tag">ジャンルタグ</span></div>
-          <div class="review-item-text"></div>
-        </div>
-
-        <div class="review-item">
-          <div class="review-item-title">ランウェイ・ビート <span class="genre-tag">ジャンルタグ</span></div>
-          <div class="review-item-text"></div>
-        </div>
-
-        <div class="review-item">
-          <div class="review-item-title">異邦人 <span class="genre-tag">ジャンルタグ</span></div>
-          <div class="review-item-text"></div>
-        </div>
-
-        <div class="review-item">
-          <div class="review-item-title">告白 <span class="genre-tag">ジャンルタグ</span></div>
-          <div class="review-item-text"></div>
-        </div>
-
-        <div class="review-item">
-          <div class="review-item-title">阪急電車 <span class="genre-tag">ジャンルタグ</span></div>
-          <div class="review-item-text"></div>
+          <div class="review-item-title">（サンプル）作品タイトル <span class="genre-tag">ジャンルタグ</span></div>
+          <div class="review-item-text">感想は空欄でも、タイトルだけの記録として残せます。</div>
         </div>
 
         <div class="omission-note">この先も同じ形式でタイトルを追加していく想定です</div>
 
         <div class="review-item">
-          <div class="review-item-title">世界の終わりとハードボイルド・ワンダーランド <span class="genre-tag">ジャンルタグ</span></div>
+          <div class="review-item-title">（サンプル）作品タイトル <span class="genre-tag">ジャンルタグ</span></div>
           <div class="review-item-text"></div>
         </div>
 
         <div class="review-item">
-          <div class="review-item-title">図書館戦争 <span class="genre-tag">ジャンルタグ</span></div>
+          <div class="review-item-title">（サンプル）作品タイトル <span class="genre-tag">ジャンルタグ</span></div>
           <div class="review-item-text"></div>
         </div>
 
       </div>
 
       <a class="back-link" href="index.html">← トップページに戻る</a>
+    </div>
+  </section>
+
+  <svg class="wind-divider" viewBox="0 0 1080 46" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 23 Q 270 5 540 23 T 1080 23"/>
+  </svg>
+
+  <!-- ===================== ライトノベルのランキングへ ===================== -->
+  <section class="sub-ranking">
+    <div class="wrap">
+      <a class="sub-ranking-box" href="ranking2.html">
+        <div class="sub-ranking-icon" aria-hidden="true">📖</div>
+        <div class="sub-ranking-text">
+          <span class="sub-ranking-label">ANOTHER RANKING</span>
+          <span class="sub-ranking-title">ライトノベルのランキング</span>
+          <span class="sub-ranking-desc">ライトノベルだけを集めたお気に入りランキングはこちらです。</span>
+        </div>
+        <span class="sub-ranking-arrow">›</span>
+      </a>
     </div>
   </section>
 
