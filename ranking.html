@@ -236,6 +236,8 @@ section{ padding: 72px 0; }
   transform: translateY(-3px);
   box-shadow: 0 12px 26px var(--shadow);
 }
+.top10{ counter-reset: rank; }
+.top-card{ counter-increment: rank; }
 .rank-badge{
   min-width: 40px; height: 40px;
   border-radius: 50%;
@@ -244,11 +246,17 @@ section{ padding: 72px 0; }
   font-size: 1rem; font-weight: 700;
   flex-shrink: 0;
   margin-top: 2px;
+  /* 4位以降の基本スタイル */
+  background: var(--paper-alt);
+  color: var(--green-deep);
+  border: 1px solid rgba(87,116,46,0.3);
 }
-.badge-1{ background: var(--green-deep); color: #fff; font-size: 1.1rem; }
-.badge-2{ background: var(--green-line); color: #fff; }
-.badge-3{ background: var(--green-main); color: var(--ink); }
-.badge-rest{ background: var(--paper-alt); color: var(--green-deep); border: 1px solid rgba(87,116,46,0.3); }
+/* 順位の数字は自動で振られる（HTMLに数字を書かなくてOK） */
+.rank-badge::before{ content: counter(rank); }
+/* 1〜3位だけ色を変える */
+.top-card:nth-child(1) .rank-badge{ background: var(--green-deep); color: #fff; border-color: transparent; font-size: 1.1rem; }
+.top-card:nth-child(2) .rank-badge{ background: var(--green-line); color: #fff; border-color: transparent; }
+.top-card:nth-child(3) .rank-badge{ background: var(--green-main); color: var(--ink); border-color: transparent; }
 
 .top-card-body{ flex: 1; }
 .genre-tag{
@@ -469,7 +477,7 @@ section{ padding: 72px 0; }
       <div class="top10">
 
         <div class="top-card">
-          <div class="rank-badge badge-1">1</div>
+          <div class="rank-badge" aria-hidden="true"></div>
           <div class="top-card-body">
             <span class="genre-tag">ジャンルタグ</span>
             <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
@@ -478,7 +486,7 @@ section{ padding: 72px 0; }
         </div>
 
         <div class="top-card">
-          <div class="rank-badge badge-2">2</div>
+          <div class="rank-badge" aria-hidden="true"></div>
           <div class="top-card-body">
             <span class="genre-tag">ジャンルタグ</span>
             <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
@@ -487,7 +495,7 @@ section{ padding: 72px 0; }
         </div>
 
         <div class="top-card">
-          <div class="rank-badge badge-3">3</div>
+          <div class="rank-badge" aria-hidden="true"></div>
           <div class="top-card-body">
             <span class="genre-tag">ジャンルタグ</span>
             <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
@@ -496,7 +504,7 @@ section{ padding: 72px 0; }
         </div>
 
         <div class="top-card">
-          <div class="rank-badge badge-rest">4</div>
+          <div class="rank-badge" aria-hidden="true"></div>
           <div class="top-card-body">
             <span class="genre-tag">ジャンルタグ</span>
             <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
@@ -505,7 +513,52 @@ section{ padding: 72px 0; }
         </div>
 
         <div class="top-card">
-          <div class="rank-badge badge-rest">5</div>
+          <div class="rank-badge" aria-hidden="true"></div>
+          <div class="top-card-body">
+            <span class="genre-tag">ジャンルタグ</span>
+            <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
+            <div class="top-card-text"></div>
+          </div>
+        </div>
+
+        <div class="top-card">
+          <div class="rank-badge" aria-hidden="true"></div>
+          <div class="top-card-body">
+            <span class="genre-tag">ジャンルタグ</span>
+            <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
+            <div class="top-card-text"></div>
+          </div>
+        </div>
+
+        <div class="top-card">
+          <div class="rank-badge" aria-hidden="true"></div>
+          <div class="top-card-body">
+            <span class="genre-tag">ジャンルタグ</span>
+            <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
+            <div class="top-card-text"></div>
+          </div>
+        </div>
+
+        <div class="top-card">
+          <div class="rank-badge" aria-hidden="true"></div>
+          <div class="top-card-body">
+            <span class="genre-tag">ジャンルタグ</span>
+            <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
+            <div class="top-card-text"></div>
+          </div>
+        </div>
+
+        <div class="top-card">
+          <div class="rank-badge" aria-hidden="true"></div>
+          <div class="top-card-body">
+            <span class="genre-tag">ジャンルタグ</span>
+            <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
+            <div class="top-card-text"></div>
+          </div>
+        </div>
+
+        <div class="top-card">
+          <div class="rank-badge" aria-hidden="true"></div>
           <div class="top-card-body">
             <span class="genre-tag">ジャンルタグ</span>
             <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
