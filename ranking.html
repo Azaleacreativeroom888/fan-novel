@@ -259,15 +259,6 @@ section{ padding: 72px 0; }
 .top-card:nth-child(3) .rank-badge{ background: var(--green-main); color: var(--ink); border-color: transparent; }
 
 .top-card-body{ flex: 1; }
-.genre-tag{
-  display: inline-block;
-  font-size: 0.72rem;
-  color: var(--green-deep);
-  background: rgba(167,194,76,0.22);
-  border-radius: 999px;
-  padding: 2px 12px;
-  margin-bottom: 8px;
-}
 .top-card-title{
   font-family: var(--font-display);
   font-size: 1.08rem;
@@ -287,6 +278,22 @@ section{ padding: 72px 0; }
   transition: background 0.15s ease;
 }
 .review-item:hover{ background: #FCFAF1; }
+/* 11位以下の順位番号も自動（トップ10の続きから） */
+.review-list{ counter-reset: rank 10; }
+.review-item{ counter-increment: rank; }
+.review-item-title::before{
+  content: counter(rank);
+  min-width: 30px; height: 30px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.82rem; font-weight: 700;
+  color: var(--green-deep);
+  background: var(--paper-alt);
+  border: 1px solid rgba(87,116,46,0.3);
+  flex-shrink: 0;
+}
 .review-item-title{
   font-size: 0.95rem;
   font-weight: 700;
@@ -479,7 +486,6 @@ section{ padding: 72px 0; }
         <div class="top-card">
           <div class="rank-badge" aria-hidden="true"></div>
           <div class="top-card-body">
-            <span class="genre-tag">ジャンルタグ</span>
             <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
             <div class="top-card-text">ここに感想を書きます。読み終えた直後の気持ちをそのまま残しておくのがおすすめです。</div>
           </div>
@@ -488,7 +494,6 @@ section{ padding: 72px 0; }
         <div class="top-card">
           <div class="rank-badge" aria-hidden="true"></div>
           <div class="top-card-body">
-            <span class="genre-tag">ジャンルタグ</span>
             <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
             <div class="top-card-text">短くても長くてもOK。好きなポイントを一言でまとめるのも良さそうです。</div>
           </div>
@@ -497,7 +502,6 @@ section{ padding: 72px 0; }
         <div class="top-card">
           <div class="rank-badge" aria-hidden="true"></div>
           <div class="top-card-body">
-            <span class="genre-tag">ジャンルタグ</span>
             <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
             <div class="top-card-text">感想が思いつかないときは空欄のままでも表示できます。</div>
           </div>
@@ -506,7 +510,6 @@ section{ padding: 72px 0; }
         <div class="top-card">
           <div class="rank-badge" aria-hidden="true"></div>
           <div class="top-card-body">
-            <span class="genre-tag">ジャンルタグ</span>
             <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
             <div class="top-card-text"></div>
           </div>
@@ -515,7 +518,6 @@ section{ padding: 72px 0; }
         <div class="top-card">
           <div class="rank-badge" aria-hidden="true"></div>
           <div class="top-card-body">
-            <span class="genre-tag">ジャンルタグ</span>
             <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
             <div class="top-card-text"></div>
           </div>
@@ -524,7 +526,6 @@ section{ padding: 72px 0; }
         <div class="top-card">
           <div class="rank-badge" aria-hidden="true"></div>
           <div class="top-card-body">
-            <span class="genre-tag">ジャンルタグ</span>
             <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
             <div class="top-card-text"></div>
           </div>
@@ -533,7 +534,6 @@ section{ padding: 72px 0; }
         <div class="top-card">
           <div class="rank-badge" aria-hidden="true"></div>
           <div class="top-card-body">
-            <span class="genre-tag">ジャンルタグ</span>
             <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
             <div class="top-card-text"></div>
           </div>
@@ -542,7 +542,6 @@ section{ padding: 72px 0; }
         <div class="top-card">
           <div class="rank-badge" aria-hidden="true"></div>
           <div class="top-card-body">
-            <span class="genre-tag">ジャンルタグ</span>
             <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
             <div class="top-card-text"></div>
           </div>
@@ -551,7 +550,6 @@ section{ padding: 72px 0; }
         <div class="top-card">
           <div class="rank-badge" aria-hidden="true"></div>
           <div class="top-card-body">
-            <span class="genre-tag">ジャンルタグ</span>
             <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
             <div class="top-card-text"></div>
           </div>
@@ -560,7 +558,6 @@ section{ padding: 72px 0; }
         <div class="top-card">
           <div class="rank-badge" aria-hidden="true"></div>
           <div class="top-card-body">
-            <span class="genre-tag">ジャンルタグ</span>
             <div class="top-card-title">（サンプル）作品タイトルが入ります</div>
             <div class="top-card-text"></div>
           </div>
@@ -582,29 +579,29 @@ section{ padding: 72px 0; }
       <div class="review-list">
 
         <div class="review-item">
-          <div class="review-item-title">（サンプル）作品タイトル <span class="genre-tag">ジャンルタグ</span></div>
+          <div class="review-item-title">（サンプル）作品タイトル</div>
           <div class="review-item-text">短い感想メモをここに入れます。</div>
         </div>
 
         <div class="review-item">
-          <div class="review-item-title">（サンプル）作品タイトル <span class="genre-tag">ジャンルタグ</span></div>
+          <div class="review-item-title">（サンプル）作品タイトル</div>
           <div class="review-item-text"></div>
         </div>
 
         <div class="review-item">
-          <div class="review-item-title">（サンプル）作品タイトル <span class="genre-tag">ジャンルタグ</span></div>
+          <div class="review-item-title">（サンプル）作品タイトル</div>
           <div class="review-item-text">感想は空欄でも、タイトルだけの記録として残せます。</div>
         </div>
 
         <div class="omission-note">この先も同じ形式でタイトルを追加していく想定です</div>
 
         <div class="review-item">
-          <div class="review-item-title">（サンプル）作品タイトル <span class="genre-tag">ジャンルタグ</span></div>
+          <div class="review-item-title">（サンプル）作品タイトル</div>
           <div class="review-item-text"></div>
         </div>
 
         <div class="review-item">
-          <div class="review-item-title">（サンプル）作品タイトル <span class="genre-tag">ジャンルタグ</span></div>
+          <div class="review-item-title">（サンプル）作品タイトル</div>
           <div class="review-item-text"></div>
         </div>
 
